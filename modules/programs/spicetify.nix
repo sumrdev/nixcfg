@@ -23,6 +23,6 @@
       pointer
     ];
 
-    theme = spicePkgs.themes.lucid;
+    theme = spicePkgs.themes.turntable;
   };
 }

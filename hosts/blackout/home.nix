@@ -31,7 +31,7 @@
       hyprshot
       hyprpicker
       fastfetch
-      protonvpn-gui
+      proton-vpn
       wireguard-tools
       ripgrep
       gowall
@@ -55,17 +55,29 @@
     stateVersion = "26.05";
   };
   wayland.windowManager.hyprland.settings.monitor = lib.mkForce [
-    "DP-2, 2560x1440@360,0x0,1"
-    "HDMI-A-1, 1920x1080@240, 2560x-200, 1, transform, 3"
-    "DP-4, disable"
+    {
+      output = "DP-2";
+      mode = "2560x1440@360";
+      position = "0x0";
+      scale = 1;
+    }
+    {
+      output = "HDMI-A-1";
+      mode = "1920x1080@240";
+      position = "2560x-200";
+      scale = 1;
+      transform = 3;
+    }
+    {
+      output = "DP-4";
+      disabled = true;
+    }
   ];
 
-  wayland.windowManager.hyprland.settings.input.kb_options = lib.mkForce "grp:alt_shift_toggle";
+  # wayland.windowManager.hyprland.settings.input.kb_options = lib.mkForce "grp:alt_shift_toggle";
 
-  services = {
-    vicinae.enable = true;
-  };
   programs = {
+    vicinae.enable = true;
     fzf = {
       enable = true;
       enableFishIntegration = true;

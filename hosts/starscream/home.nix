@@ -31,7 +31,7 @@
       hyprshot
       hyprpicker
       fastfetch
-      protonvpn-gui
+      protonvpn
       ripgrep
       gowall
       vesktop
@@ -46,9 +46,6 @@
     homeDirectory = "/home/ms";
 
     stateVersion = "26.05";
-  };
-  services = {
-    vicinae.enable = true;
   };
   wayland.windowManager.hyprland.settings.monitor =
     lib.mkForce
@@ -67,6 +64,7 @@
 
   programs.waybar.settings.mainbar.modules-right = ["battery"];
   programs = {
+    vicinae.enable = true;
     fzf = {
       enable = true;
       enableFishIntegration = true;
