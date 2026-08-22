@@ -31,7 +31,6 @@
       hyprshot
       hyprpicker
       fastfetch
-      protonvpn
       ripgrep
       gowall
       vesktop

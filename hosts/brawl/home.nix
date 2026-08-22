@@ -15,7 +15,6 @@
   home = {
     packages = with pkgs; [
       wget
-      protonvpn
       wireguard-tools
       ripgrep
       gowall

@@ -31,7 +31,6 @@
       hyprshot
       hyprpicker
       fastfetch
-      proton-vpn
       wireguard-tools
       ripgrep
       gowall
