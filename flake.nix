@@ -1,16 +1,19 @@
 {
   outputs = inputs @ {nixpkgs, ...}: let
+    system = "x86_64-linux";
+    pkgs = nixpkgs.legacyPackages.${system};
     mkSystem = host: modules:
       nixpkgs.lib.nixosSystem {
         specialArgs = {inherit inputs;};
         modules =
           [
-            {nixpkgs.hostPlatform = "x86_64-linux";}
+            {nixpkgs.hostPlatform = system;}
             ./hosts/${host}/configuration.nix
           ]
           ++ modules;
       };
   in {
+    packages.${system}.fl-studio = pkgs.callPackage ./packages/fl-studio.nix {};
     nixosConfigurations = nixpkgs.lib.mapAttrs (name: modules: mkSystem name modules) {
       blackout = [inputs.lanzaboote.nixosModules.lanzaboote];
       starscream = [];
