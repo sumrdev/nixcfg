@@ -68,10 +68,11 @@
     };
     goxlr-utility.autoStart.xdg = true;
     tailscale.enable = true;
+    desktopManager.plasma6.enable = true;
+    displayManager.plasma-login-manager.enable = true;
   };
 
   programs = {
-    hyprland.enable = true;
     nix-ld.enable = true;
     fish = {
       enable = true;

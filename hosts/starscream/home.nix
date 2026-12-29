@@ -11,6 +11,7 @@
     ../../modules/programs/git.nix
     ../../modules/programs/kitty.nix
     ../../modules/programs/nvf/nvim.nix
+    ../../modules/programs/plasma.nix
     ../../modules/programs/spicetify.nix
     ../../modules/programs/obs-studio.nix
     ../../modules/programs/tmux.nix
