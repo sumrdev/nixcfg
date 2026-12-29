@@ -11,6 +11,7 @@
     ./hardware-configuration.nix
     ../../modules/services/tailscale.nix
     ../../modules/programs/comma.nix
+    ../../modules/programs/vue-language-server.nix
     inputs.home-manager.nixosModules.home-manager
   ];
   nixpkgs.config.allowUnfree = true;
@@ -88,10 +89,11 @@
     };
     goxlr-utility.autoStart.xdg = true;
     tailscale.enable = true;
+    desktopManager.plasma6.enable = true;
+    displayManager.plasma-login-manager.enable = true;
   };
 
   programs = {
-    hyprland.enable = true;
     fish = {
       enable = true;
       useBabelfish = true;
@@ -117,7 +119,6 @@
       NIXOS_OZONE_WL = 1;
     };
     systemPackages = with pkgs; [
-      inputs.rose-pine-hyprcursor.packages.${stdenv.hostPlatform.system}.default
       gcc
       glibc
       goxlr-utility
